@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listrik (Statis &amp; Dinamis) — IPA SMP Kelas IX (Fase D • Kurikulum Merdeka)</title>
+    <style>
+        /* =========================================================================
+           1. PALET WARNA FISIKA LISTRIK MODERN
+              Biru Navy Tua (#0f172a), Biru Elektrik (#2563eb),
+              Aksen Kuning/Amber Energi (#f59e0b), Aksen Teal (#0d9488),
+              Latar Terang Bersih (#f8fafc)
+           ========================================================================= */
+        :root {
+            --navy-950: #020617;
+            --navy-900: #0f172a;
+            --navy-800: #1e293b;
+            --slate-700: #334155;
+            --slate-500: #64748b;
+            --slate-300: #cbd5e1;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+
+            --elec-800: #1e40af;
+            --elec-700: #1d4ed8;
+            --elec-600: #2563eb;
+            --elec-500: #3b82f6;
+            --elec-100: #dbeafe;
+            --elec-50: #eff6ff;
+
+            --amber-900: #78350f;
+            --amber-700: #b45309;
+            --amber-600: #d97706;
+            --amber-500: #f59e0b;
+            --amber-200: #fde68a;
+            --amber-100: #fef3c7;
+            --amber-50: #fffbeb;
+
+            --teal-800: #115e59;
+            --teal-700: #0f766e;
+            --teal-600: #0d9488;
+            --teal-100: #ccfbf1;
+            --teal-50: #f0fdfa;
+
+            --success: #059669;
+            --success-bg: #ecfdf5;
+            --success-border: #a7f3d0;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+
+            --white: #ffffff;
+            --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-sm: 0 4px 18px rgba(15, 23, 42, 0.08);
+            --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.16);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--slate-50);
+            background-image:
+                radial-gradient(circle at 8% 4%, rgba(37, 99, 235, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 92% 96%, rgba(13, 148, 136, 0.07) 0%, transparent 45%);
+            color: var(--navy-900);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mono { font-family: var(--font-mono); }
+        .container { max-width: 1180px; margin: 0 auto; width: 100%; }
+
+        /* =========================================================================
+           2. HEADER & NAVIGASI 4 TAB
+           ========================================================================= */
+        header {
+            background: linear-gradient(125deg, var(--navy-950) 0%, var(--navy-900) 48%, var(--elec-700) 82%, var(--teal-600) 100%);
+            color: var(--white);
+            padding: 1.15rem 1rem 0.9rem;
+            box-shadow: 0 4px 22px rgba(2, 6, 23, 0.36);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.95rem;
+        }
+
+        .brand-wrap { display: flex; align-items: center; gap: 0.95rem; }
+
+        .brand-icon {
+            width: 58px; height: 58px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(253, 230, 138, 0.78);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.3);
+            border: 1px solid rgba(253, 230, 138, 0.78);
+            color: #fef3c7;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            padding: 0.18rem 0.72rem;
+            border-radius: 999px;
+            margin-bottom: 0.28rem;
+        }
+
+        .header-title { font-size: 1.32rem; font-weight: 800; line-height: 1.25; color: var(--white); }
+        .header-subtitle { font-size: 0.84rem; color: var(--elec-100); margin-top: 0.12rem; }
+
+        .teacher-box {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            margin-top: 0.4rem;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(147, 197, 253, 0.55);
+            padding: 0.22rem 0.78rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            color: var(--elec-50);
+        }
+        .teacher-box strong { color: #fde68a; font-weight: 800; }
+
+        .btn-print {
+            background: rgba(255, 255, 255, 0.14);
+            color: var(--white);
+            border: 1.5px solid rgba(255, 255, 255, 0.48);
+            padding: 0.62rem 1.15rem;
+            border-radius: 11px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            transition: all 0.2s;
+        }
+        .btn-print:hover { background: var(--amber-500); border-color: var(--amber-500); color: var(--navy-950); }
+
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.48rem;
+            background: rgba(2, 6, 23, 0.52);
+            padding: 0.38rem;
+            border-radius: 14px;
+            border: 1px solid rgba(253, 230, 138, 0.25);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--elec-100);
+            padding: 0.66rem 0.65rem;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex; align-items: center; justify-content: center; gap: 0.35rem;
+            text-align: center;
+        }
+        .tab-btn:hover { background: rgba(255, 255, 255, 0.14); color: var(--white); }
+        .tab-btn.active {
+            background: var(--white);
+            color: var(--navy-900);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+        }
+
+        /* =========================================================================
+           3. KOMPONEN UMUM, ACCORDION, PANEL & TABEL
+           ========================================================================= */
+        main { flex: 1; padding: 1.65rem 1rem 3rem; }
+        .tab-panel { display: none; animation: fadeIn 0.28s ease; }
+        .tab-panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 1.55rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--slate-200);
+            margin-bottom: 1.5rem;
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 0.72rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            padding: 0.24rem 0.75rem; border-radius: 999px;
+            margin-bottom: 0.5rem;
+        }
+        .pill-blue { background: var(--elec-100); color: var(--elec-800); border: 1px solid #bfdbfe; }
+        .pill-teal { background: var(--teal-100); color: var(--teal-800); border: 1px solid #99f6e4; }
+        .pill-amber { background: var(--amber-50); color: var(--amber-900); border: 1px solid var(--amber-200); }
+
+        h2 { font-size: 1.32rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.4rem; }
+        h3 { font-size: 1.02rem; font-weight: 700; color: var(--navy-900); margin-bottom: 0.3rem; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+
+        .info-panel-blue {
+            background: var(--elec-50);
+            border: 1.5px solid #bfdbfe;
+            border-radius: 13px; padding: 1rem 1.15rem; font-size: 0.86rem; color: var(--navy-900);
+        }
+        .info-panel-teal {
+            background: var(--teal-50);
+            border: 1.5px solid #99f6e4;
+            border-radius: 13px; padding: 1rem 1.15rem; font-size: 0.86rem; color: var(--teal-800);
+        }
+        .info-panel-amber {
+            background: var(--amber-50);
+            border: 1.5px solid var(--amber-200);
+            border-radius: 13px; padding: 1rem 1.15rem; font-size: 0.86rem; color: var(--amber-900);
+        }
+        .info-panel-dark {
+            background: var(--navy-900); color: #f8fafc;
+            border-radius: 13px; padding: 1.05rem 1.2rem;
+            border-left: 4px solid var(--amber-500);
+        }
+        .info-panel-dark .panel-head { font-size: 0.92rem; font-weight: 800; color: #fde68a; margin-bottom: 0.45rem; }
+
+        .info-panel-blue ul, .info-panel-teal ul, .info-panel-amber ul { padding-left: 1.15rem; margin-top: 0.3rem; }
+        .info-panel-blue li, .info-panel-teal li, .info-panel-amber li { margin-bottom: 0.32rem; }
+
+        .formula-banner {
+            background: linear-gradient(90deg, var(--navy-900), var(--elec-600));
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 0.95rem 1.25rem;
+            text-align: center;
+            font-size: 1.12rem;
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            margin-bottom: 1rem;
+            border: 1.5px solid #93c5fd;
+            font-family: var(--font-mono);
+        }
+        .formula-banner span.sub-f {
+            display: block; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; color: #fde68a; margin-top: 0.25rem;
+        }
+
+        /* Accordion */
+        .accordion-list { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1rem; }
+        .acc-item {
+            border: 1.5px solid var(--slate-300); border-radius: 15px;
+            background: var(--slate-50); overflow: hidden; transition: all 0.2s ease;
+        }
+        .acc-item.open { border-color: var(--elec-600); background: var(--white); box-shadow: 0 6px 18px rgba(37, 99, 235, 0.1); }
+        .acc-header {
+            width: 100%; background: transparent; border: none;
+            padding: 1.02rem 1.25rem; display: flex; justify-content: space-between;
+            align-items: center; gap: 1rem; cursor: pointer; text-align: left;
+        }
+        .acc-header:hover { background: var(--elec-50); }
+        .acc-title-wrap { display: flex; align-items: center; gap: 0.85rem; }
+        .acc-svg-box {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--navy-950), var(--elec-700), var(--teal-600));
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .acc-tag {
+            background: var(--amber-50); border: 1px solid var(--amber-200);
+            color: var(--amber-900); font-weight: 800; font-size: 0.74rem;
+            padding: 0.22rem 0.7rem; border-radius: 8px; white-space: nowrap;
+        }
+        .acc-body { display: none; padding: 1.2rem 1.3rem 1.35rem; border-top: 1px solid var(--slate-200); background: var(--white); }
+        .acc-item.open .acc-body { display: block; animation: fadeIn 0.25s ease; }
+
+        /* Tabel */
+        .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--slate-300); margin-top: 0.5rem; }
+        table.sci-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; background: var(--white); }
+        table.sci-table th { background: var(--navy-900); color: var(--white); text-align: left; padding: 0.68rem 0.85rem; font-weight: 800; }
+        table.sci-table td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--slate-200); vertical-align: top; }
+        table.sci-table tr:nth-child(even) td { background: var(--slate-50); }
+
+        .tab-nav-footer {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            gap: 0.75rem; margin-top: 1.45rem; padding-top: 1.1rem; border-top: 1.5px dashed var(--slate-300);
+        }
+        .btn-nav-step {
+            background: var(--elec-50); color: var(--elec-800);
+            border: 1.5px solid #bfdbfe; padding: 0.65rem 1.15rem;
+            border-radius: 11px; font-size: 0.84rem; font-weight: 800; cursor: pointer; transition: all 0.18s;
+        }
+        .btn-nav-step:hover { background: var(--elec-600); color: var(--white); }
+        .btn-nav-step.next {
+            background: linear-gradient(90deg, var(--navy-900), var(--elec-600));
+            color: var(--white); border: none; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        /* =========================================================================
+           4. TAB 2: LAB VIRTUAL (RANGKAIAN SERI/PARALEL, KALKULATOR & KLASIFIKASI)
+           ========================================================================= */
+        .lab-panel {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%, #f0fdfa 100%);
+            border: 2px solid #bfdbfe;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.65rem;
+        }
+
+        .mode-switch {
+            display: inline-flex;
+            gap: 0.4rem;
+            background: var(--slate-200);
+            padding: 0.3rem;
+            border-radius: 11px;
+            margin: 0.75rem 0 0.2rem;
+        }
+        .mode-btn {
+            border: none;
+            background: transparent;
+            color: var(--slate-700);
+            padding: 0.48rem 1rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .mode-btn.active {
+            background: var(--navy-900);
+            color: #fde68a;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 1.25rem;
+            align-items: stretch;
+            margin-top: 1rem;
+        }
+
+        .lab-stage {
+            background: var(--navy-900);
+            border-radius: 16px;
+            padding: 1rem;
+            border: 1.5px solid var(--elec-500);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lab-controls {
+            background: var(--white);
+            border: 1.5px solid var(--slate-300);
+            border-radius: 16px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .ctrl-group label {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.83rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.25rem;
+        }
+        .ctrl-group input[type="range"] { width: 100%; accent-color: var(--elec-600); cursor: pointer; }
+        .ctrl-group input[type="number"] {
+            width: 100%; padding: 0.48rem 0.7rem; border-radius: 8px;
+            border: 1.5px solid var(--slate-300); font-size: 0.88rem; font-weight: 700; color: var(--navy-900);
+        }
+
+        .readout-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+        .readout-card {
+            background: var(--slate-50); border: 1px solid var(--slate-200);
+            border-radius: 10px; padding: 0.52rem 0.72rem;
+        }
+        .readout-lbl { font-size: 0.7rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; }
+        .readout-val { font-size: 0.94rem; font-weight: 900; color: var(--elec-800); font-family: var(--font-mono); }
+
+        .output-box {
+            background: var(--elec-50); border: 1.5px solid #bfdbfe;
+            border-radius: 12px; padding: 0.85rem 1rem;
+        }
+        .rate-display { font-size: 1.48rem; font-weight: 900; color: var(--navy-900); font-family: var(--font-mono); line-height: 1.2; }
+
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -40; }
+        }
+        .current-flow {
+            stroke-dasharray: 6 14;
+            animation: dashFlow 1.5s linear infinite;
+        }
+
+        /* Kalkulator Biaya Listrik Mini */
+        .calc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; margin-top: 0.9rem; }
+        .calc-result {
+            margin-top: 0.95rem; background: var(--navy-900); color: var(--white);
+            border-radius: 14px; padding: 1rem 1.25rem;
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+            border-left: 5px solid var(--amber-500);
+        }
+
+        /* Simulator 2B: Tantangan Klasifikasi 8 Kasus */
+        .challenge-header {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            gap: 0.75rem; background: var(--white); border: 1.5px solid var(--amber-200);
+            border-radius: 12px; padding: 0.85rem 1.1rem; margin: 1.1rem 0 1rem;
+        }
+        .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.95rem; }
+        .case-card {
+            background: var(--white); border: 1.5px solid var(--slate-300);
+            border-radius: 14px; padding: 1rem 1.1rem;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem;
+        }
+        .case-card.ok { border-color: var(--success); background: var(--success-bg); }
+        .case-card.bad { border-color: var(--danger); background: var(--danger-bg); }
+
+        .cls-btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; }
+        .cls-btn {
+            background: var(--slate-50); border: 1.5px solid var(--slate-300);
+            color: var(--navy-900); padding: 0.4rem 0.3rem; border-radius: 8px;
+            font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.15s; text-align: center;
+        }
+        .cls-btn:hover:not(:disabled) { background: var(--elec-50); border-color: var(--elec-600); }
+        .cls-btn.picked-ok { background: var(--success); border-color: var(--success); color: var(--white); }
+        .cls-btn.picked-bad { background: var(--danger); border-color: var(--danger); color: var(--white); }
+
+        /* =========================================================================
+           5. TAB 3: CONTOH SOAL & PEMBAHASAN (5 SOAL HOTS)
+           ========================================================================= */
+        .ex-card {
+            background: var(--white); border: 1.5px solid var(--slate-300);
+            border-radius: 16px; padding: 1.35rem; margin-bottom: 1.2rem;
+        }
+        .ex-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.7rem; }
+        .ex-num { background: var(--navy-900); color: #fde68a; font-size: 0.78rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 8px; }
+        .ex-topic { background: var(--amber-50); color: var(--amber-900); border: 1px solid var(--amber-200); font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.7rem; border-radius: 8px; }
+        .ex-q-text { font-size: 0.94rem; font-weight: 600; color: var(--navy-900); margin-bottom: 0.9rem; white-space: pre-line; }
+
+        .btn-sol {
+            background: var(--elec-600); color: var(--white); border: none;
+            padding: 0.54rem 1rem; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+        }
+        .btn-sol:hover { background: var(--amber-600); }
+
+        .ex-sol-box {
+            display: none; margin-top: 0.95rem;
+            background: var(--elec-50); border-left: 4px solid var(--elec-600);
+            border-radius: 0 12px 12px 0; padding: 1rem 1.2rem; font-size: 0.87rem;
+        }
+        .ex-sol-box.open { display: block; animation: fadeIn 0.28s ease; }
+        .sol-step { padding-bottom: 0.52rem; margin-bottom: 0.52rem; border-bottom: 1px solid #bfdbfe; white-space: pre-line; }
+        .sol-step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .sol-lbl { font-weight: 800; color: var(--elec-800); margin-right: 0.35rem; }
+        .final-ans-pill {
+            display: inline-block; background: var(--white); border: 1.5px solid var(--elec-600);
+            color: var(--navy-900); padding: 0.3rem 0.75rem; border-radius: 8px; font-weight: 800; margin-top: 0.25rem;
+        }
+
+        /* =========================================================================
+           6. TAB 4: LATIHAN SOAL EVALUASI (15 BUTIR)
+           ========================================================================= */
+        .student-bar {
+            display: grid; grid-template-columns: 1.4fr 1fr 0.75fr auto;
+            gap: 0.85rem; align-items: end;
+            background: var(--elec-50); border: 1px solid #bfdbfe;
+            padding: 1rem; border-radius: 14px; margin-bottom: 1rem;
+        }
+        .field-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--elec-800); margin-bottom: 0.3rem; }
+        .field-group input, .field-group select {
+            width: 100%; padding: 0.55rem 0.82rem; border-radius: 9px;
+            border: 1px solid #bfdbfe; font-size: 0.9rem; background: var(--white); color: var(--navy-900);
+        }
+        .progress-badge {
+            background: var(--white); border: 1.5px solid var(--elec-600);
+            padding: 0.55rem 1rem; border-radius: 10px; font-size: 0.84rem; font-weight: 800;
+            color: var(--elec-800); text-align: center; white-space: nowrap;
+        }
+
+        .q-jump-bar {
+            display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.55rem;
+            margin-bottom: 1.2rem; padding: 0.8rem; background: var(--slate-100);
+            border-radius: 12px; border: 1px solid var(--slate-200); align-items: center;
+        }
+        .q-dots-wrap { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+        .q-dot {
+            width: 34px; height: 32px; border-radius: 8px;
+            border: 1.5px solid var(--slate-300); background: var(--white);
+            color: var(--slate-700); font-weight: 800; font-size: 0.78rem; cursor: pointer;
+        }
+        .q-dot.answered { background: var(--elec-100); border-color: var(--elec-600); color: var(--elec-800); }
+        .q-dot.ok { background: var(--success); border-color: var(--success); color: var(--white); }
+        .q-dot.bad { background: var(--danger); border-color: var(--danger); color: var(--white); }
+
+        .btn-shuffle {
+            background: var(--amber-50); border: 1.5px solid var(--amber-200);
+            color: var(--amber-900); padding: 0.45rem 0.85rem; border-radius: 9px;
+            font-size: 0.78rem; font-weight: 800; cursor: pointer;
+        }
+        .btn-shuffle:hover { background: var(--amber-600); color: var(--white); }
+
+        .quiz-card {
+            background: var(--white); border: 1.5px solid var(--slate-200);
+            border-radius: 16px; padding: 1.3rem; margin-bottom: 1.1rem; scroll-margin-top: 150px;
+        }
+        .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; }
+        .quiz-num-label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 0.85rem; color: var(--elec-800); }
+        .quiz-num-label span {
+            width: 30px; height: 30px; border-radius: 8px;
+            background: var(--elec-50); border: 1px solid #bfdbfe;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .quiz-q { font-weight: 700; font-size: 0.93rem; color: var(--navy-900); margin-bottom: 0.8rem; white-space: pre-line; }
+        .quiz-svg-wrap { background: var(--navy-900); border-radius: 12px; padding: 0.65rem; margin-bottom: 0.85rem; text-align: center; }
+
+        .opts-col { display: flex; flex-direction: column; gap: 0.5rem; }
+        .opt-btn {
+            width: 100%; text-align: left; background: var(--slate-50);
+            border: 1.5px solid var(--slate-300); border-radius: 11px;
+            padding: 0.66rem 0.92rem; font-size: 0.87rem; color: var(--slate-700);
+            cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 0.7rem;
+        }
+        .opt-btn:hover:not(:disabled) { background: var(--elec-50); border-color: var(--elec-600); }
+        .opt-btn.selected { background: var(--elec-50); border-color: var(--elec-600); color: var(--navy-900); font-weight: 700; }
+        .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: #064e3b; font-weight: 700; }
+        .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #991b1b; font-weight: 700; }
+
+        .opt-left { display: flex; align-items: center; gap: 0.6rem; }
+        .opt-letter {
+            width: 26px; height: 26px; border-radius: 7px;
+            background: var(--white); border: 1px solid #94a3b8;
+            font-size: 0.78rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .opt-btn.selected .opt-letter { background: var(--elec-700); color: #fde68a; border-color: var(--elec-700); }
+        .opt-btn.correct .opt-letter { background: var(--success); color: var(--white); border-color: var(--success); }
+        .opt-btn.wrong .opt-letter { background: var(--danger); color: var(--white); border-color: var(--danger); }
+
+        .quiz-exp {
+            margin-top: 0.85rem; padding: 0.8rem 1rem; border-radius: 10px; font-size: 0.84rem;
+            background: var(--amber-50); border: 1px solid var(--amber-200); color: var(--amber-900);
+        }
+        .quiz-exp.is-ok { background: var(--success-bg); border-color: var(--success-border); color: #064e3b; }
+
+        .result-banner {
+            display: none;
+            background: linear-gradient(125deg, var(--navy-950) 0%, var(--navy-900) 54%, var(--elec-700) 100%);
+            color: var(--white); border-radius: 18px; padding: 1.7rem; margin-bottom: 1.4rem; box-shadow: var(--shadow-md);
+        }
+        .result-banner.show { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.2rem; animation: fadeIn 0.35s ease; }
+        .score-card { background: var(--white); color: var(--elec-800); padding: 1rem 1.75rem; border-radius: 16px; text-align: center; }
+        .score-card .big-score { font-size: 2.7rem; font-weight: 900; line-height: 1.1; display: block; font-family: var(--font-mono); }
+
+        .quiz-footer-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; }
+        .btn-submit-eval {
+            background: linear-gradient(90deg, var(--navy-900), var(--elec-600));
+            color: var(--white); border: none; padding: 0.85rem 1.45rem;
+            border-radius: 12px; font-size: 0.9rem; font-weight: 800; cursor: pointer;
+        }
+        .btn-reset-eval {
+            background: var(--slate-200); color: var(--navy-900); border: none;
+            padding: 0.85rem 1.2rem; border-radius: 12px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+        }
+
+        footer {
+            background: var(--white); border-top: 1px solid var(--slate-200);
+            padding: 1.2rem 1rem; text-align: center; font-size: 0.82rem; color: var(--slate-500);
+        }
+
+        @media (max-width: 960px) {
+            .grid-2, .lab-grid, .case-grid { grid-template-columns: 1fr; }
+            .calc-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+            .student-bar { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            header, .nav-tabs, .btn-print, .quiz-footer-btns, .lab-panel, .q-jump-bar, .tab-nav-footer, footer { display: none !important; }
+            .tab-panel, .acc-body, .ex-sol-box { display: block !important; }
+            body { background: #ffffff !important; }
+            .card, .quiz-card, .ex-card, .acc-item { box-shadow: none !important; border: 1px solid #94a3b8 !important; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="brand-wrap">
+                    <div class="brand-icon" aria-hidden="true">
+                        <!-- Ikon SVG Petir Energi Listrik -->
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="header-badge">IPA SMP Kelas IX &bull; Fase D &bull; Kurikulum Merdeka</span>
+                        <h1 class="header-title">Listrik (Statis &amp; Dinamis) &mdash; IPA SMP Kelas IX (Fase D &bull; Kurikulum Merdeka)</h1>
+                        <p class="header-subtitle">Hukum Coulomb, Elektroskop, Hukum Ohm, Seri&ndash;Paralel, Energi &amp; Biaya PLN, Lab Virtual Interaktif &amp; Evaluasi 15 Butir</p>
+                        <div class="teacher-box">
+                            <span>Disusun oleh: <strong>Ibu Iin Indriyati (Guru IPA SMP)</strong></span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-print" onclick="window.print()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    Cetak / Simpan PDF
+                </button>
+            </div>
+
+            <nav class="nav-tabs" role="tablist">
+                <button class="tab-btn active" id="tab-btn-1" onclick="switchTab(1)">⚡ 1. Materi &amp; Konsep Inti</button>
+                <button class="tab-btn" id="tab-btn-2" onclick="switchTab(2)">🔬 2. Lab Virtual Listrik</button>
+                <button class="tab-btn" id="tab-btn-3" onclick="switchTab(3)">💡 3. Contoh Soal &amp; Pembahasan (5)</button>
+                <button class="tab-btn" id="tab-btn-4" onclick="switchTab(4)">🏆 4. Latihan Soal Evaluasi (15)</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- TAB 1: MATERI & KONSEP INTI -->
+        <section id="panel-1" class="tab-panel active">
+            <div class="card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+                    <div>
+                        <span class="pill pill-blue">Peta Konsep Listrik Statis &amp; Dinamis &bull; Kelas IX</span>
+                        <h2>Lima Konsep Inti Kelistrikan</h2>
+                        <p style="font-size:0.9rem; color:var(--slate-500);">Klik setiap kartu accordion untuk membuka atau menutup penjelasan, rumus, diagram SVG inline, dan tabel perbandingan.</p>
+                    </div>
+                    <button class="btn-sol" id="btn-toggle-all-acc" onclick="toggleAllAcc()">Buka Semua Kartu Materi</button>
+                </div>
+
+                <div class="accordion-list" id="accordion-container"></div>
+
+                <div class="tab-nav-footer">
+                    <span style="font-size:0.82rem; color:var(--slate-500);">Lanjutkan ke Lab Virtual untuk simulasi Rangkaian Seri/Paralel &amp; Kalkulator Biaya PLN!</span>
+                    <button class="btn-nav-step next" onclick="switchTab(2)">Lanjut &rarr; Lab Virtual Listrik</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: LAB VIRTUAL LISTRIK -->
+        <section id="panel-2" class="tab-panel">
+
+            <!-- SIMULATOR 1: EKSPLORASI RANGKAIAN & HUKUM OHM -->
+            <div class="lab-panel">
+                <span class="pill pill-blue">Simulator 1 &bull; Eksplorasi Rangkaian &amp; Hukum Ohm</span>
+                <h2>Simulasi Rangkaian Seri vs Paralel (2 Lampu, Arus &amp; Daya Real-Time)</h2>
+                <div class="mode-switch">
+                    <button class="mode-btn active" id="mode-btn-seri" onclick="setCircuitMode('seri')">Mode Rangkaian Seri</button>
+                    <button class="mode-btn" id="mode-btn-paralel" onclick="setCircuitMode('paralel')">Mode Rangkaian Paralel</button>
+                </div>
+
+                <div class="lab-grid">
+                    <div class="lab-stage">
+                        <svg id="circuit-svg" viewBox="0 0 460 270" width="100%" height="260"></svg>
+                    </div>
+
+                    <div class="lab-controls">
+                        <div class="ctrl-group">
+                            <label><span>Tegangan Sumber (V)</span><span class="mono" id="lbl-v">12 V</span></label>
+                            <input type="range" id="rng-v" min="3" max="24" step="1" value="12" oninput="updateCircuitLab()">
+                        </div>
+                        <div class="ctrl-group">
+                            <label><span>Hambatan Lampu 1 (R₁)</span><span class="mono" id="lbl-r1">6 &Omega;</span></label>
+                            <input type="range" id="rng-r1" min="2" max="20" step="1" value="6" oninput="updateCircuitLab()">
+                        </div>
+                        <div class="ctrl-group">
+                            <label><span>Hambatan Lampu 2 (R₂)</span><span class="mono" id="lbl-r2">6 &Omega;</span></label>
+                            <input type="range" id="rng-r2" min="2" max="20" step="1" value="6" oninput="updateCircuitLab()">
+                        </div>
+
+                        <div class="readout-grid">
+                            <div class="readout-card"><div class="readout-lbl">R_total</div><div class="readout-val" id="ro-rtot">12,00 &Omega;</div></div>
+                            <div class="readout-card"><div class="readout-lbl">I_total</div><div class="readout-val" id="ro-itot">1,00 A</div></div>
+                            <div class="readout-card"><div class="readout-lbl">V₁ &amp; V₂</div><div class="readout-val" id="ro-v12" style="font-size:0.84rem;">6,0V | 6,0V</div></div>
+                            <div class="readout-card"><div class="readout-lbl">I₁ &amp; I₂</div><div class="readout-val" id="ro-i12" style="font-size:0.84rem;">1,00A | 1,00A</div></div>
+                        </div>
+
+                        <div class="output-box">
+                            <span style="font-size:0.74rem; font-weight:800; color:var(--slate-500); text-transform:uppercase;">Daya Total Rangkaian (P = V &times; I_total)</span>
+                            <div class="rate-display" id="ro-ptot">12,00 W</div>
+                            <p style="font-size:0.8rem; color:var(--slate-700); margin-top:0.2rem;" id="ro-p12">Daya Lampu: P₁ = 6,0 W &bull; P₂ = 6,0 W</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULATOR 2: KALKULATOR BIAYA LISTRIK MINI & KLASIFIKASI 8 KASUS -->
+            <div class="lab-panel" style="background:linear-gradient(135deg,#fffbeb 0%,#ffffff 55%,#eff6ff 100%); border-color:var(--amber-200);">
+                <span class="pill pill-amber">Simulator 2A &bull; Kalkulator Cepat Rekening Listrik PLN</span>
+                <h2>Kalkulator Biaya Listrik Mini</h2>
+                <p style="font-size:0.86rem; color:var(--slate-500);">Ubah nilai daya, durasi pemakaian, jumlah alat, tarif per kWh, dan jumlah hari untuk menghitung konsumsi energi (kWh) dan biaya bulanan secara otomatis.</p>
+
+                <div class="calc-grid">
+                    <div class="ctrl-group"><label for="calc-w"><span>Daya (Watt)</span></label><input type="number" id="calc-w" value="100" min="1" oninput="updateCostCalc()"></div>
+                    <div class="ctrl-group"><label for="calc-h"><span>Nyala (jam/hari)</span></label><input type="number" id="calc-h" value="8" min="0.5" max="24" step="0.5" oninput="updateCostCalc()"></div>
+                    <div class="ctrl-group"><label for="calc-n"><span>Jumlah Unit</span></label><input type="number" id="calc-n" value="4" min="1" oninput="updateCostCalc()"></div>
+                    <div class="ctrl-group"><label for="calc-rate"><span>Tarif (Rp/kWh)</span></label><input type="number" id="calc-rate" value="1500" min="100" step="50" oninput="updateCostCalc()"></div>
+                    <div class="ctrl-group"><label for="calc-d"><span>Jumlah Hari</span></label><input type="number" id="calc-d" value="30" min="1" max="31" oninput="updateCostCalc()"></div>
+                </div>
+
+                <div class="calc-result">
+                    <div>
+                        <span style="font-size:0.76rem; color:#fde68a; font-weight:800; text-transform:uppercase;">Total Energi Listrik</span>
+                        <div class="mono" style="font-size:1.45rem; font-weight:900;" id="calc-out-kwh">96,00 kWh</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <span style="font-size:0.76rem; color:#99f6e4; font-weight:800; text-transform:uppercase;">Estimasi Biaya Rekening</span>
+                        <div class="mono" style="font-size:1.55rem; font-weight:900; color:#fde68a;" id="calc-out-rp">Rp 144.000</div>
+                    </div>
+                </div>
+
+                <hr style="border:none; border-top:1.5px dashed var(--amber-200); margin:1.4rem 0;">
+
+                <span class="pill pill-teal">Simulator 2B &bull; Mini-Kuis 8 Kasus Kontekstual</span>
+                <h2>Tantangan Klasifikasi: Listrik Statis vs Listrik Dinamis vs Keamanan Listrik</h2>
+
+                <div class="challenge-header">
+                    <div style="font-size:0.88rem; font-weight:800; color:var(--navy-900);">
+                        Skor Anda: <span class="mono" style="font-size:1.05rem; color:var(--elec-700);" id="cls-score-lbl">0 / 8 benar</span>
+                        <span style="font-weight:600; color:var(--slate-500); margin-left:0.5rem;" id="cls-done-lbl">(Terjawab: 0 dari 8)</span>
+                    </div>
+                    <button class="btn-reset-eval" style="padding:0.42rem 0.9rem; font-size:0.8rem;" onclick="resetClsGame()">🔄 Ulangi Tantangan</button>
+                </div>
+
+                <div class="case-grid" id="cls-game-grid"></div>
+            </div>
+
+            <div class="tab-nav-footer">
+                <button class="btn-nav-step" onclick="switchTab(1)">&larr; Kembali ke Tab 1: Materi</button>
+                <button class="btn-nav-step next" onclick="switchTab(3)">Lanjut &rarr; Contoh Soal &amp; Pembahasan (5)</button>
+            </div>
+        </section>
+
+        <!-- TAB 3: CONTOH SOAL & PEMBAHASAN (5 SOAL HOTS) -->
+        <section id="panel-3" class="tab-panel">
+            <div class="card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1.1rem;">
+                    <div>
+                        <span class="pill pill-amber">Pembahasan Terstruktur Setara Ujian Kelas IX</span>
+                        <h2>Contoh Soal &amp; Pembahasan (5 Soal Uraian / HOTS)</h2>
+                        <p style="font-size:0.88rem; color:var(--slate-500);">Klik <strong>"Tampilkan Pembahasan"</strong> untuk membaca alur lengkap: <em>Diketahui, Ditanya, Konsep/Rumus, Langkah Penyelesaian, dan Kesimpulan Jawaban</em>.</p>
+                    </div>
+                    <button class="btn-sol" id="btn-toggle-all-ex" onclick="toggleAllExamples()">Buka Semua Pembahasan</button>
+                </div>
+
+                <div id="examples-container"></div>
+
+                <div class="tab-nav-footer">
+                    <button class="btn-nav-step" onclick="switchTab(2)">&larr; Kembali ke Tab 2: Lab Virtual</button>
+                    <button class="btn-nav-step next" onclick="switchTab(4)">Lanjut &rarr; Latihan Soal Evaluasi (15)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: LATIHAN SOAL EVALUASI (15 BUTIR) -->
+        <section id="panel-4" class="tab-panel">
+            <div class="card">
+                <span class="pill pill-blue">Evaluasi Mandiri IPA Kelas IX &bull; 15 Butir Pilihan Ganda (A&ndash;D)</span>
+                <h2>Latihan Soal Evaluasi &mdash; Listrik (Statis &amp; Dinamis) (15 Butir)</h2>
+                <p style="font-size:0.88rem; color:var(--slate-500); margin-bottom:1rem;">Lengkapi identitasmu, kerjakan seluruh 15 soal pilihan ganda (A&ndash;D), lalu tekan <strong>"Selesai &amp; Nilai"</strong>.</p>
+
+                <div class="student-bar">
+                    <div class="field-group">
+                        <label for="siswa-nama">Nama Lengkap Siswa:</label>
+                        <input type="text" id="siswa-nama" placeholder="Ketik nama lengkapmu...">
+                    </div>
+                    <div class="field-group">
+                        <label for="siswa-kelas">Kelas:</label>
+                        <select id="siswa-kelas">
+                            <option value="">-- Pilih Kelas --</option>
+                            <option value="IX-A">IX-A</option><option value="IX-B">IX-B</option>
+                            <option value="IX-C">IX-C</option><option value="IX-D">IX-D</option>
+                            <option value="IX-E">IX-E</option><option value="IX-F">IX-F</option>
+                            <option value="IX-G">IX-G</option><option value="IX-H">IX-H</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="siswa-absen">Nomor Absen:</label>
+                        <input type="text" id="siswa-absen" placeholder="Contoh: 18">
+                    </div>
+                    <div class="progress-badge">
+                        Terjawab: <span id="quiz-progress-lbl" class="mono">0 / 15</span>
+                    </div>
+                </div>
+
+                <div class="q-jump-bar" id="q-jump-bar"></div>
+
+                <div class="result-banner" id="result-banner">
+                    <div>
+                        <span style="display:inline-block; background:rgba(245,158,11,0.3); border:1px solid rgba(253,230,138,0.5); padding:0.14rem 0.68rem; border-radius:999px; font-size:0.72rem; font-weight:800; color:#fef3c7;">Rekap Evaluasi Listrik &bull; Ibu Iin Indriyati</span>
+                        <h2 style="color:#ffffff; margin-top:0.35rem;" id="result-predikat">Predikat: Sangat Baik</h2>
+                        <p style="font-size:0.9rem; color:#dbeafe;" id="result-student">Siswa: -</p>
+                        <p style="font-size:0.86rem; color:#fde68a; margin-top:0.3rem;" id="result-stats">Benar: 0 | Salah: 0 | Kosong: 0</p>
+                    </div>
+                    <div class="score-card">
+                        <span style="font-size:0.72rem; font-weight:800; color:#64748b; text-transform:uppercase;">Nilai Akhir</span>
+                        <span class="big-score" id="result-score">0</span>
+                        <span style="font-size:0.75rem; font-weight:700; color:#475569;">Skala 0 &ndash; 100</span>
+                    </div>
+                </div>
+
+                <div id="quiz-list-container"></div>
+
+                <div class="quiz-footer-btns">
+                    <button class="btn-reset-eval" onclick="resetQuiz(false)">🔄 Reset Kuis</button>
+                    <button class="btn-submit-eval" id="btn-submit-eval" onclick="gradeQuiz()">🎯 Selesai &amp; Nilai</button>
+                </div>
+
+                <div class="tab-nav-footer">
+                    <button class="btn-nav-step" onclick="switchTab(3)">&larr; Kembali ke Tab 3: Contoh Soal</button>
+                    <button class="btn-nav-step next" onclick="switchTab(1)">🏠 Kembali ke Tab 1: Materi</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>Listrik (Statis &amp; Dinamis) &mdash; IPA SMP Kelas IX (Fase D &bull; Kurikulum Merdeka)</strong> &bull; Disusun oleh: <strong>Ibu Iin Indriyati (Guru IPA SMP)</strong></p>
+        </div>
+    </footer>
+
+    <script>
+        /* =========================================================================
+           1. NAVIGASI TAB
+           ========================================================================= */
+        function switchTab(idx) {
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`panel-${i}`).classList.remove('active');
+                document.getElementById(`tab-btn-${i}`).classList.remove('active');
+            }
+            document.getElementById(`panel-${idx}`).classList.add('active');
+            document.getElementById(`tab-btn-${idx}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =========================================================================
+           2. TAB 1 - 5 KARTU ACCORDION MATERI + ILUSTRASI SVG
+           ========================================================================= */
+        const accordionTopics = [
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/></svg>`,
+                title: "1. Listrik Statis & Hukum Coulomb",
+                subtitle: "Struktur atom, 3 cara memberi muatan, deret tribolistrik, SVG elektroskop & rumus Coulomb",
+                tag: "Listrik Statis",
+                html: `
+                    <div class="formula-banner">
+                        F = k &middot; (q₁ &middot; q₂) / r²
+                        <span class="sub-f">k = 9 &times; 10⁹ N&middot;m²/C² &bull; q₁, q₂ = muatan listrik (C) &bull; r = jarak kedua muatan (m)</span>
+                    </div>
+                    <div class="grid-2">
+                        <div class="info-panel-blue">
+                            <strong>Struktur Atom &amp; Pemberian Muatan:</strong>
+                            <ul>
+                                <li>Atom tersusun dari <strong>proton (+)</strong> dan <strong>neutron (0)</strong> di inti, serta <strong>elektron (&minus;)</strong> yang bergerak mengelilingi inti.</li>
+                                <li><strong>3 cara memberi muatan:</strong> menggosok, konduksi (sentuhan langsung), dan induksi (mendekatkan benda bermuatan).</li>
+                                <li><strong>Deret Tribolistrik (mudah melepas e⁻ &rarr; mudah menerima e⁻):</strong> Rambut manusia &rarr; Kaca &rarr; Wol &rarr; Sutra &rarr; Plastik / Ebonit.</li>
+                            </ul>
+                        </div>
+                        <div class="info-panel-dark">
+                            <div class="panel-head">SVG Elektroskop Sederhana Saat Didekati Benda Bermuatan</div>
+                            <svg viewBox="0 0 300 135" width="100%" height="126">
+                                <!-- Benda Bermuatan Positif -->
+                                <rect x="42" y="12" width="60" height="18" rx="4" fill="#ef4444"/>
+                                <text x="72" y="25" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">+ + +</text>
+                                <!-- Kepala Elektroskop -->
+                                <circle cx="150" cy="30" r="14" fill="#f59e0b" stroke="#fde68a" stroke-width="2"/>
+                                <text x="150" y="34" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="bold">&minus; &minus;</text>
+                                <!-- Tabung Kaca -->
+                                <rect x="115" y="48" width="70" height="72" rx="8" fill="none" stroke="#93c5fd" stroke-width="2.5"/>
+                                <line x1="150" y1="44" x2="150" y2="85" stroke="#cbd5e1" stroke-width="3"/>
+                                <!-- Daun Elektroskop Mekar (+) -->
+                                <line x1="150" y1="85" x2="132" y2="112" stroke="#fde047" stroke-width="3"/>
+                                <line x1="150" y1="85" x2="168" y2="112" stroke="#fde047" stroke-width="3"/>
+                                <text x="124" y="114" fill="#f87171" font-size="11" font-weight="bold">+</text>
+                                <text x="171" y="114" fill="#f87171" font-size="11" font-weight="bold">+</text>
+                                <text x="235" y="78" text-anchor="middle" fill="#cbd5e1" font-size="9">Daun mekar karena</text>
+                                <text x="235" y="90" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="bold">muatan sejenis (+/+)</text>
+                            </svg>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#99f6e4" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12h6m-3-3v6"/></svg>`,
+                title: "2. Arus Listrik, Beda Potensial & Hambatan",
+                subtitle: "I = Q/t, V = W/Q, R = ρ·L/A, arus konvensional vs elektron & SVG rangkaian tertutup + alat ukur",
+                tag: "Listrik Dinamis",
+                html: `
+                    <div class="formula-banner">
+                        I = Q / t &nbsp;&nbsp;|&nbsp;&nbsp; V = W / Q &nbsp;&nbsp;|&nbsp;&nbsp; R = &rho; &middot; L / A
+                        <span class="sub-f">I (Ampere) &bull; Q (Coulomb) &bull; t (sekon) &bull; V (Volt) &bull; W (Joule) &bull; R (Ohm)</span>
+                    </div>
+                    <div class="grid-2">
+                        <div class="info-panel-teal">
+                            <strong>Konsep Dasar Arus &amp; Hambatan:</strong>
+                            <ul>
+                                <li><strong>Arus konvensional:</strong> mengalir dari potensial tinggi (+) ke rendah (&minus;).</li>
+                                <li><strong>Aliran elektron:</strong> mengalir dari potensial rendah (&minus;) ke tinggi (+).</li>
+                                <li><strong>Hambatan kawat (R):</strong> berbanding lurus dengan panjang kawat (L) dan hambatan jenis (&rho;), berbanding terbalik dengan luas penampang (A).</li>
+                            </ul>
+                        </div>
+                        <div class="info-panel-dark">
+                            <div class="panel-head">SVG Rangkaian Tertutup, Amperemeter (Seri) &amp; Voltmeter (Paralel)</div>
+                            <svg viewBox="0 0 320 135" width="100%" height="128">
+                                <!-- Kabel loop -->
+                                <rect x="45" y="25" width="230" height="82" rx="6" fill="none" stroke="#60a5fa" stroke-width="3"/>
+                                <!-- Baterai Kiri -->
+                                <rect x="33" y="54" width="24" height="24" fill="#0f172a"/>
+                                <line x1="38" y1="61" x2="52" y2="61" stroke="#f59e0b" stroke-width="4"/>
+                                <line x1="41" y1="71" x2="49" y2="71" stroke="#fde68a" stroke-width="2.5"/>
+                                <text x="20" y="70" fill="#fde68a" font-size="9" font-weight="bold">V</text>
+                                <!-- Amperemeter (Seri) -->
+                                <circle cx="115" cy="25" r="13" fill="#0d9488" stroke="#fff" stroke-width="2"/>
+                                <text x="115" y="29" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">A</text>
+                                <!-- Lampu -->
+                                <circle cx="205" cy="25" r="13" fill="#f59e0b" stroke="#fef3c7" stroke-width="2"/>
+                                <text x="205" y="29" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="bold">L</text>
+                                <!-- Voltmeter (Paralel) -->
+                                <path d="M182,25 L182,58 L228,58 L228,25" fill="none" stroke="#fde68a" stroke-width="2"/>
+                                <circle cx="205" cy="58" r="12" fill="#2563eb" stroke="#fde68a" stroke-width="2"/>
+                                <text x="205" y="62" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="bold">V</text>
+                                <!-- Sakelar -->
+                                <rect x="135" y="99" width="50" height="16" fill="#0f172a"/>
+                                <line x1="138" y1="107" x2="182" y2="107" stroke="#86efac" stroke-width="3"/>
+                                <text x="160" y="128" text-anchor="middle" fill="#86efac" font-size="9">Sakelar Tertutup</text>
+                            </svg>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2"><polygon points="12 3 21 20 3 20"/></svg>`,
+                title: "3. Hukum Ohm & Rangkaian Resistor (Seri vs Paralel)",
+                subtitle: "SVG segitiga V-I-R, hubungan linear I vs V, tabel perbandingan & diagram SVG seri/paralel",
+                tag: "Hukum Ohm",
+                html: `
+                    <div class="grid-2" style="margin-bottom:0.85rem;">
+                        <div class="info-panel-dark" style="display:flex; flex-direction:column; align-items:center;">
+                            <div class="panel-head" style="width:100%;">SVG Segitiga Rumus V &ndash; I &ndash; R</div>
+                            <svg viewBox="0 0 240 135" width="210" height="120">
+                                <polygon points="120,10 220,124 20,124" fill="#1e293b" stroke="#fde68a" stroke-width="3"/>
+                                <line x1="70" y1="68" x2="170" y2="68" stroke="#60a5fa" stroke-width="2.5"/>
+                                <line x1="120" y1="68" x2="120" y2="124" stroke="#60a5fa" stroke-width="2.5"/>
+                                <text x="120" y="52" text-anchor="middle" fill="#fde68a" font-size="22" font-weight="bold">V</text>
+                                <text x="82" y="106" text-anchor="middle" fill="#93c5fd" font-size="20" font-weight="bold">I</text>
+                                <text x="158" y="106" text-anchor="middle" fill="#93c5fd" font-size="20" font-weight="bold">R</text>
+                            </svg>
+                            <p style="font-size:0.78rem; color:#cbd5e1;"><strong>V = I&middot;R</strong> &bull; <strong>I = V/R</strong> &bull; <strong>R = V/I</strong> (Grafik I vs V berbentuk garis lurus)</p>
+                        </div>
+                        <div class="info-panel-dark">
+                            <div class="panel-head">Diagram SVG Rangkaian Seri vs Paralel</div>
+                            <svg viewBox="0 0 300 128" width="100%" height="120">
+                                <!-- Seri -->
+                                <rect x="18" y="18" width="115" height="80" rx="5" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
+                                <rect x="40" y="10" width="28" height="16" fill="#f59e0b"/><rect x="85" y="10" width="28" height="16" fill="#f59e0b"/>
+                                <text x="75" y="114" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="bold">Seri (Rs = R₁ + R₂)</text>
+                                <!-- Paralel -->
+                                <rect x="165" y="18" width="115" height="80" rx="5" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+                                <line x1="165" y1="54" x2="280" y2="54" stroke="#0d9488" stroke-width="2.5"/>
+                                <rect x="206" y="10" width="32" height="16" fill="#38bdf8"/><rect x="206" y="46" width="32" height="16" fill="#38bdf8"/>
+                                <text x="222" y="114" text-anchor="middle" fill="#99f6e4" font-size="9.5" font-weight="bold">Paralel (1/Rp = 1/R₁ + 1/R₂)</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="sci-table">
+                            <thead><tr><th>Besaran</th><th>Rangkaian Seri</th><th>Rangkaian Paralel</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Kuat Arus (I)</strong></td><td>Sama di tiap hambatan: <span class="mono">I = I₁ = I₂</span></td><td>Terbagi di cabang: <span class="mono">I = I₁ + I₂</span></td></tr>
+                                <tr><td><strong>Tegangan (V)</strong></td><td>Terbagi: <span class="mono">V = V₁ + V₂</span></td><td>Sama di tiap cabang: <span class="mono">V = V₁ = V₂</span></td></tr>
+                                <tr><td><strong>Hambatan Pengganti</strong></td><td class="mono">Rs = R₁ + R₂ + ...</td><td class="mono">1/Rp = 1/R₁ + 1/R₂ + ...</td></tr>
+                                <tr><td><strong>Kelebihan / Kekurangan</strong></td><td>Hemat kabel, namun bila 1 lampu putus semua padam.</td><td>Bila 1 lampu putus lampu lain tetap menyala (instalasi rumah).</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+                title: "4. Energi Listrik, Daya Listrik & Biaya Pemakaian",
+                subtitle: "W = V·I·t, P = W/t = V·I, satuan kWh, spesifikasi alat 220V/100W & biaya rekening PLN",
+                tag: "Energi & PLN",
+                html: `
+                    <div class="formula-banner">
+                        W = V &middot; I &middot; t = I² &middot; R &middot; t = (V² / R) &middot; t &nbsp;&nbsp;|&nbsp;&nbsp; P = W / t = V &middot; I
+                        <span class="sub-f">1 kWh = 1.000 Wh = 3.600.000 Joule &bull; Biaya = Total kWh &times; Tarif PLN (Rp/kWh)</span>
+                    </div>
+                    <div class="info-panel-amber">
+                        <strong>Cara Membaca Spesifikasi Alat (misal 220 V / 100 W):</strong>
+                        <ul>
+                            <li>Alat akan bekerja optimal dengan <strong>daya 100 Watt</strong> jika dihubungkan pada tegangan <strong>220 Volt</strong>.</li>
+                            <li>Jika dipasang pada tegangan lebih kecil (misal 110 V), daya nyata yang diserap menjadi lebih kecil: <span class="mono">P_nyata = (V_nyata / V_spesifikasi)² &times; P_spesifikasi</span>.</li>
+                            <li>Untuk menghitung <strong>kWh harian</strong>: <span class="mono">(Daya dalam Watt &times; Jam nyala &times; Jumlah unit) / 1.000</span>.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+                title: "5. Transmisi Listrik, Keamanan & Penghematan",
+                subtitle: "SVG alur distribusi PLN (Pembangkit → SUTET → Rumah), fungsi MCB/sekering, grounding & hemat energi",
+                tag: "Keamanan",
+                html: `
+                    <div class="info-panel-dark" style="margin-bottom:0.85rem;">
+                        <div class="panel-head">Diagram SVG Alur Distribusi Listrik PLN ke Rumah</div>
+                        <svg viewBox="0 0 600 95" width="100%" height="90">
+                            <rect x="8" y="25" width="95" height="44" rx="8" fill="#1e40af" stroke="#93c5fd"/><text x="55" y="51" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold">Pembangkit</text>
+                            <line x1="103" y1="47" x2="128" y2="47" stroke="#fde68a" stroke-width="2.5"/>
+                            <rect x="128" y="25" width="95" height="44" rx="8" fill="#0d9488" stroke="#99f6e4"/><text x="175" y="45" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Trafo Step-Up</text><text x="175" y="58" text-anchor="middle" fill="#fde68a" font-size="8">(Naik Tegangan)</text>
+                            <line x1="223" y1="47" x2="248" y2="47" stroke="#fde68a" stroke-width="2.5"/>
+                            <rect x="248" y="25" width="85" height="44" rx="8" fill="#d97706" stroke="#fde68a"/><text x="290" y="51" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="bold">SUTET</text>
+                            <line x1="333" y1="47" x2="358" y2="47" stroke="#fde68a" stroke-width="2.5"/>
+                            <rect x="358" y="25" width="110" height="44" rx="8" fill="#0d9488" stroke="#99f6e4"/><text x="413" y="45" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Gardu Step-Down</text><text x="413" y="58" text-anchor="middle" fill="#fde68a" font-size="8">(Turun ke 220V)</text>
+                            <line x1="468" y1="47" x2="493" y2="47" stroke="#fde68a" stroke-width="2.5"/>
+                            <rect x="493" y="25" width="95" height="44" rx="8" fill="#2563eb" stroke="#bfdbfe"/><text x="540" y="51" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Rumah (220V)</text>
+                        </svg>
+                    </div>
+                    <div class="info-panel-teal">
+                        <strong>Keamanan &amp; Penghematan Energi:</strong>
+                        <ul>
+                            <li><strong>Sekering / MCB:</strong> memutus arus otomatis saat terjadi korsleting (hubung singkat) atau beban berlebih untuk mencegah kebakaran.</li>
+                            <li><strong>Grounding &amp; Penangkal Petir:</strong> menyalurkan arus petir atau kebocoran arus listrik secara aman ke dalam tanah.</li>
+                            <li><strong>Penghematan:</strong> gunakan lampu LED, matikan alat yang tidak dipakai, cabut charger saat selesai, dan manfaatkan pencahayaan alami siang hari.</li>
+                        </ul>
+                    </div>
+                `
+            }
+        ];
+
+        function renderAccordion() {
+            document.getElementById('accordion-container').innerHTML = accordionTopics.map((item, idx) => `
+                <div class="acc-item ${idx === 0 ? 'open' : ''}" id="acc-item-${idx}">
+                    <button class="acc-header" onclick="toggleAccItem(${idx})">
+                        <div class="acc-title-wrap">
+                            <span class="acc-svg-box">${item.svgIcon}</span>
+                            <div>
+                                <h3 style="margin-bottom:0.1rem;">${item.title}</h3>
+                                <span style="font-size:0.81rem; color:var(--slate-500);">${item.subtitle}</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:0.65rem;">
+                            <span class="acc-tag">${item.tag}</span>
+                            <span id="acc-arrow-${idx}" style="font-weight:800; color:var(--elec-700);">${idx === 0 ? '▲' : '▼'}</span>
+                        </div>
+                    </button>
+                    <div class="acc-body">${item.html}</div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAccItem(idx) {
+            const item = document.getElementById(`acc-item-${idx}`);
+            const arrow = document.getElementById(`acc-arrow-${idx}`);
+            item.classList.toggle('open');
+            arrow.textContent = item.classList.contains('open') ? '▲' : '▼';
+        }
+
+        let allAccOpen = false;
+        function toggleAllAcc() {
+            allAccOpen = !allAccOpen;
+            document.getElementById('btn-toggle-all-acc').textContent = allAccOpen ? 'Tutup Semua Kartu Materi' : 'Buka Semua Kartu Materi';
+            accordionTopics.forEach((_, idx) => {
+                document.getElementById(`acc-item-${idx}`).classList.toggle('open', allAccOpen);
+                document.getElementById(`acc-arrow-${idx}`).textContent = allAccOpen ? '▲' : '▼';
+            });
+        }
+
+        /* =========================================================================
+           3. TAB 2 - SIMULATOR 1: RANGKAIAN SERI/PARALEL & HUKUM OHM
+           ========================================================================= */
+        let circuitMode = 'seri';
+        function setCircuitMode(mode) {
+            circuitMode = mode;
+            document.getElementById('mode-btn-seri').classList.toggle('active', mode === 'seri');
+            document.getElementById('mode-btn-paralel').classList.toggle('active', mode === 'paralel');
+            updateCircuitLab();
+        }
+
+        function updateCircuitLab() {
+            const V = Number(document.getElementById('rng-v').value);
+            const R1 = Number(document.getElementById('rng-r1').value);
+            const R2 = Number(document.getElementById('rng-r2').value);
+
+            document.getElementById('lbl-v').textContent = `${V} V`;
+            document.getElementById('lbl-r1').textContent = `${R1} Ω`;
+            document.getElementById('lbl-r2').textContent = `${R2} Ω`;
+
+            let Rtot, Itot, V1, V2, I1, I2, P1, P2, Ptot;
+            if (circuitMode === 'seri') {
+                Rtot = R1 + R2;
+                Itot = V / Rtot;
+                I1 = Itot; I2 = Itot;
+                V1 = I1 * R1; V2 = I2 * R2;
+            } else {
+                Rtot = (R1 * R2) / (R1 + R2);
+                Itot = V / Rtot;
+                V1 = V; V2 = V;
+                I1 = V / R1; I2 = V / R2;
+            }
+            P1 = V1 * I1; P2 = V2 * I2; Ptot = V * Itot;
+
+            document.getElementById('ro-rtot').textContent = `${Rtot.toFixed(2).replace('.', ',')} Ω`;
+            document.getElementById('ro-itot').textContent = `${Itot.toFixed(2).replace('.', ',')} A`;
+            document.getElementById('ro-v12').textContent = `${V1.toFixed(1).replace('.', ',')}V | ${V2.toFixed(1).replace('.', ',')}V`;
+            document.getElementById('ro-i12').textContent = `${I1.toFixed(2).replace('.', ',')}A | ${I2.toFixed(2).replace('.', ',')}A`;
+            document.getElementById('ro-ptot').textContent = `${Ptot.toFixed(2).replace('.', ',')} W`;
+            document.getElementById('ro-p12').textContent = `Daya Lampu: P₁ = ${P1.toFixed(2).replace('.', ',')} W • P₂ = ${P2.toFixed(2).replace('.', ',')} W`;
+
+            const op1 = Math.min(1, Math.max(0.18, P1 / 45));
+            const op2 = Math.min(1, Math.max(0.18, P2 / 45));
+            const spd = Math.max(0.35, Math.min(3.0, 2.2 / Math.max(0.3, Itot))).toFixed(2);
+
+            if (circuitMode === 'seri') {
+                document.getElementById('circuit-svg').innerHTML = `
+                    <text x="230" y="24" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="bold">Rangkaian SERI (Arus sama: ${Itot.toFixed(2)} A)</text>
+                    <rect x="65" y="55" width="330" height="170" rx="10" fill="none" stroke="#3b82f6" stroke-width="5"/>
+                    <rect x="65" y="55" width="330" height="170" rx="10" fill="none" stroke="#fde047" stroke-width="4" class="current-flow" style="animation-duration:${spd}s"/>
+                    <!-- Baterai Kiri -->
+                    <rect x="46" y="112" width="38" height="56" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+                    <text x="65" y="144" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="bold">${V}V</text>
+                    <!-- Lampu 1 -->
+                    <circle cx="170" cy="55" r="${18 + op1 * 18}" fill="#f59e0b" fill-opacity="${op1 * 0.45}"/>
+                    <circle cx="170" cy="55" r="20" fill="#fbbf24" fill-opacity="${Math.max(0.3, op1)}" stroke="#fef3c7" stroke-width="2.5"/>
+                    <text x="170" y="59" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="bold">L₁ (${R1}Ω)</text>
+                    <!-- Lampu 2 -->
+                    <circle cx="295" cy="55" r="${18 + op2 * 18}" fill="#f59e0b" fill-opacity="${op2 * 0.45}"/>
+                    <circle cx="295" cy="55" r="20" fill="#fbbf24" fill-opacity="${Math.max(0.3, op2)}" stroke="#fef3c7" stroke-width="2.5"/>
+                    <text x="295" y="59" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="bold">L₂ (${R2}Ω)</text>
+                    <text x="230" y="252" text-anchor="middle" fill="#cbd5e1" font-size="10">P₁ = ${P1.toFixed(1)} W &nbsp;|&nbsp; P₂ = ${P2.toFixed(1)} W</text>
+                `;
+            } else {
+                document.getElementById('circuit-svg').innerHTML = `
+                    <text x="230" y="24" text-anchor="middle" fill="#99f6e4" font-size="11.5" font-weight="bold">Rangkaian PARALEL (Tegangan sama: ${V} V)</text>
+                    <rect x="65" y="55" width="330" height="170" rx="10" fill="none" stroke="#0d9488" stroke-width="5"/>
+                    <line x1="65" y1="140" x2="395" y2="140" stroke="#0d9488" stroke-width="5"/>
+                    <rect x="65" y="55" width="330" height="170" rx="10" fill="none" stroke="#fde047" stroke-width="4" class="current-flow" style="animation-duration:${spd}s"/>
+                    <!-- Baterai Kiri -->
+                    <rect x="46" y="112" width="38" height="56" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+                    <text x="65" y="144" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="bold">${V}V</text>
+                    <!-- Lampu 1 -->
+                    <circle cx="230" cy="55" r="${18 + op1 * 20}" fill="#f59e0b" fill-opacity="${op1 * 0.5}"/>
+                    <circle cx="230" cy="55" r="20" fill="#fbbf24" fill-opacity="${Math.max(0.3, op1)}" stroke="#fef3c7" stroke-width="2.5"/>
+                    <text x="230" y="59" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="bold">L₁ (${R1}Ω)</text>
+                    <!-- Lampu 2 -->
+                    <circle cx="230" cy="140" r="${18 + op2 * 20}" fill="#f59e0b" fill-opacity="${op2 * 0.5}"/>
+                    <circle cx="230" cy="140" r="20" fill="#fbbf24" fill-opacity="${Math.max(0.3, op2)}" stroke="#fef3c7" stroke-width="2.5"/>
+                    <text x="230" y="144" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="bold">L₂ (${R2}Ω)</text>
+                    <text x="230" y="252" text-anchor="middle" fill="#cbd5e1" font-size="10">P₁ = ${P1.toFixed(1)} W &nbsp;|&nbsp; P₂ = ${P2.toFixed(1)} W</text>
+                `;
+            }
+        }
+
+        /* =========================================================================
+           4. TAB 2 - SIMULATOR 2A (KALKULATOR) & 2B (KLASIFIKASI 8 KASUS)
+           ========================================================================= */
+        function updateCostCalc() {
+            const w = Math.max(0, Number(document.getElementById('calc-w').value));
+            const h = Math.max(0, Number(document.getElementById('calc-h').value));
+            const n = Math.max(0, Number(document.getElementById('calc-n').value));
+            const rate = Math.max(0, Number(document.getElementById('calc-rate').value));
+            const d = Math.max(0, Number(document.getElementById('calc-d').value));
+
+            const kwh = (w * h * n * d) / 1000;
+            const rp = Math.round(kwh * rate);
+
+            document.getElementById('calc-out-kwh').textContent = `${kwh.toFixed(2).replace('.', ',')} kWh`;
+            document.getElementById('calc-out-rp').textContent = `Rp ${rp.toLocaleString('id-ID')}`;
+        }
+
+        const clsGameData = [
+            { text: "Sisir plastik yang digosokkan ke rambut kering dapat menarik potongan kertas kecil.", ans: "Statis", exp: "Perpindahan elektron saat menggosok menimbulkan muatan listrik statis." },
+            { text: "Pemasangan lampu-lampu rumah tangga secara paralel agar tetap menyala independen.", ans: "Dinamis", exp: "Rangkaian listrik tertutup paralel termasuk konsep listrik dinamis." },
+            { text: "Pemasangan sekering / MCB pada kotak meteran listrik rumah.", ans: "Keamanan", exp: "Memutus arus listrik otomatis saat terjadi korsleting atau beban berlebih." },
+            { text: "Penangkal petir dipasang di puncak gedung tinggi dan dihubungkan ke tanah.", ans: "Keamanan", exp: "Menyalurkan muatan petir ke bumi agar gedung aman dari sambaran." },
+            { text: "Terjadinya petir di langit saat awan bermuatan berbeda saling melepas muatan.", ans: "Statis", exp: "Petir adalah loncatan muatan listrik statis bertegangan sangat tinggi." },
+            { text: "Arus listrik mengalir menyalakan televisi saat kabel dicolokkan ke stopkontak.", ans: "Dinamis", exp: "Muatan listrik bergerak kontinu dalam rangkaian tertutup." },
+            { text: "Kabel grounding pada stopkontak untuk mencegah sengatan listrik pada bodi kulkas.", ans: "Keamanan", exp: "Grounding mengalirkan kebocoran arus listrik secara aman ke tanah." },
+            { text: "Penggunaan Hukum Ohm untuk menentukan besar hambatan lampu LED.", ans: "Dinamis", exp: "Hukum Ohm (V = I·R) menganalisis hubungan arus dan tegangan pada rangkaian." }
+        ];
+        let clsChoices = new Array(8).fill(null);
+
+        function renderClsGame() {
+            let right = 0, done = 0;
+            const opts = ["Statis", "Dinamis", "Keamanan"];
+            document.getElementById('cls-game-grid').innerHTML = clsGameData.map((c, i) => {
+                const picked = clsChoices[i];
+                const isDone = picked !== null;
+                const isOk = picked === c.ans;
+                if (isDone) done++;
+                if (isOk) right++;
+                return `
+                    <div class="case-card ${isDone ? (isOk ? 'ok' : 'bad') : ''}">
+                        <strong style="font-size:0.86rem; color:var(--navy-900);">${i + 1}. ${c.text}</strong>
+                        <div class="cls-btn-row">
+                            ${opts.map(opt => {
+                                let cls = 'cls-btn';
+                                if (isDone) {
+                                    if (opt === c.ans) cls += ' picked-ok';
+                                    else if (opt === picked) cls += ' picked-bad';
+                                }
+                                return `<button class="${cls}" onclick="pickCls(${i}, '${opt}')" ${isDone ? 'disabled' : ''}>Listrik ${opt}</button>`;
+                            }).join('')}
+                        </div>
+                        ${isDone ? `<p style="font-size:0.78rem; font-weight:600; color:${isOk ? '#064e3b' : '#991b1b'}; background:rgba(255,255,255,0.85); padding:0.4rem 0.6rem; border-radius:8px;">${isOk ? '✅ Tepat!' : `❌ Kunci: ${c.ans}.`} ${c.exp}</p>` : ''}
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('cls-score-lbl').textContent = `${right} / 8 benar`;
+            document.getElementById('cls-done-lbl').textContent = `(Terjawab: ${done} dari 8)`;
+        }
+
+        function pickCls(i, val) { clsChoices[i] = val; renderClsGame(); }
+        function resetClsGame() { clsChoices = new Array(8).fill(null); renderClsGame(); }
+
+        /* =========================================================================
+           5. TAB 3 - 5 CONTOH SOAL & PEMBAHASAN (HOTS)
+           ========================================================================= */
+        const examplesData = [
+            {
+                num: 1,
+                topic: "Hukum Coulomb Dua Muatan",
+                q: "Dua buah muatan listrik q₁ = 4 μC dan q₂ = 6 μC terpisah pada jarak 20 cm di udara. Jika k = 9×10⁹ N·m²/C², hitunglah besar gaya Coulomb yang terjadi di antara keduanya!",
+                diketahui: "q₁ = 4×10⁻⁶ C, q₂ = 6×10⁻⁶ C, r = 20 cm = 0,2 m = 2×10⁻¹ m.",
+                ditanya: "Gaya Coulomb (F).",
+                rumus: "F = k · (q₁ · q₂) / r².",
+                langkah: "• F = (9×10⁹ × 4×10⁻⁶ × 6×10⁻⁶) / (2×10⁻¹)²\n• F = (216×10⁻³) / (4×10⁻²) = 54×10⁻¹ = 5,4 N.",
+                akhir: "5,4 N (tolak-menolak karena kedua muatan sejenis)"
+            },
+            {
+                num: 2,
+                topic: "Rangkaian Campuran Seri–Paralel",
+                q: "Sebuah rangkaian campuran memiliki resistor R₁ = 4 Ω yang disusun seri dengan dua resistor paralel R₂ = 6 Ω dan R₃ = 3 Ω. Jika rangkaian dihubungkan ke sumber tegangan 12 V, tentukan arus total (I) dan tegangan pada R₁!",
+                diketahui: "R₁ = 4 Ω, R₂ = 6 Ω, R₃ = 3 Ω, V = 12 V.",
+                ditanya: "I_total dan V₁.",
+                rumus: "1/Rp = 1/R₂ + 1/R₃; R_total = R₁ + Rp; I = V / R_total; V₁ = I · R₁.",
+                langkah: "• 1/Rp = 1/6 + 1/3 = 3/6 → Rp = 2 Ω\n• R_total = 4 + 2 = 6 Ω\n• I_total = 12 / 6 = 2 A\n• V₁ = 2 × 4 = 8 V.",
+                akhir: "I_total = 2 A dan V₁ = 8 V"
+            },
+            {
+                num: 3,
+                topic: "Hukum Ohm & Daya Lampu pada Tegangan Tidak Sesuai",
+                q: "Sebuah lampu pijar tertulis spesifikasi 220 V / 100 W. Jika lampu tersebut dihubungkan pada tegangan 110 V, berapakah daya listrik nyata yang diserap lampu?",
+                diketahui: "V_spesifikasi = 220 V, P_spesifikasi = 100 W, V_nyata = 110 V.",
+                ditanya: "Daya nyata lampu (P_nyata).",
+                rumus: "P_nyata = (V_nyata / V_spesifikasi)² × P_spesifikasi.",
+                langkah: "• P_nyata = (110 / 220)² × 100\n• P_nyata = (1/2)² × 100 = 1/4 × 100 = 25 W.",
+                akhir: "25 Watt (lampu menyala lebih redup)"
+            },
+            {
+                num: 4,
+                topic: "Perhitungan Biaya Rekening Listrik 30 Hari",
+                q: "Sebuah rumah menggunakan 4 lampu masing-masing 25 W selama 10 jam/hari, 1 kulkas 100 W selama 24 jam/hari, dan 1 setrika 300 W selama 2 jam/hari. Jika tarif listrik Rp1.500/kWh, hitunglah total biaya rekening selama 30 hari!",
+                diketahui: "Lampu: 4×25×10; Kulkas: 1×100×24; Setrika: 1×300×2; Tarif = Rp1.500/kWh; t = 30 hari.",
+                ditanya: "Total biaya rekening 30 hari.",
+                rumus: "E_harian = Σ(P·t) / 1.000 (kWh); Biaya = E_harian × 30 × Tarif.",
+                langkah: "• Lampu = 1.000 Wh = 1,0 kWh\n• Kulkas = 2.400 Wh = 2,4 kWh\n• Setrika = 600 Wh = 0,6 kWh\n• Total harian = 1,0 + 2,4 + 0,6 = 4,0 kWh\n• Total 30 hari = 4,0 × 30 = 120 kWh\n• Biaya = 120 × Rp1.500 = Rp180.000.",
+                akhir: "Rp180.000 per bulan"
+            },
+            {
+                num: 5,
+                topic: "Analisis Gejala Listrik Statis & Elektroskop",
+                q: "Sebatang kaca digosok dengan kain sutra, lalu didekatkan ke kepala elektroskop netral. Jelaskan muatan yang terbentuk pada kaca dan mengapa daun elektroskop mekar!",
+                diketahui: "Kaca digosok kain sutra (deret tribolistrik).",
+                ditanya: "Muatan kaca dan mekanisme mekarnya daun elektroskop.",
+                rumus: "Deret tribolistrik & induksi listrik pada elektroskop.",
+                langkah: "• Kaca mudah melepas elektron sehingga elektron berpindah dari kaca ke sutra → kaca bermuatan POSITIF (+), sutra bermuatan NEGATIF (−).\n• Saat kaca (+) didekatkan ke kepala elektroskop netral, elektron tertarik naik ke kepala elektroskop sehingga kepala bermuatan (−) dan kedua daun kekurangan elektron sehingga bermuatan sejenis (+/+).\n• Karena muatan sejenis saling tolak-menolak, kedua daun elektroskop mekar.",
+                akhir: "Kaca bermuatan (+); daun elektroskop mekar karena bermuatan sejenis (+/+) akibat induksi"
+            }
+        ];
+
+        function renderExamples() {
+            document.getElementById('examples-container').innerHTML = examplesData.map((ex, idx) => `
+                <div class="ex-card">
+                    <div class="ex-head">
+                        <span class="ex-num">Contoh Soal HOTS #${ex.num}</span>
+                        <span class="ex-topic">${ex.topic}</span>
+                    </div>
+                    <p class="ex-q-text">${ex.q}</p>
+                    <button class="btn-sol" id="btn-sol-${idx}" onclick="toggleExample(${idx})">👁️ Tampilkan Pembahasan</button>
+                    <div class="ex-sol-box" id="sol-box-${idx}">
+                        <div class="sol-step"><span class="sol-lbl">Diketahui:</span> ${ex.diketahui}</div>
+                        <div class="sol-step"><span class="sol-lbl">Ditanya:</span> ${ex.ditanya}</div>
+                        <div class="sol-step"><span class="sol-lbl">Konsep / Rumus:</span> ${ex.rumus}</div>
+                        <div class="sol-step"><span class="sol-lbl">Langkah Penyelesaian:</span>\n${ex.langkah}</div>
+                        <div class="sol-step"><span class="sol-lbl">Kesimpulan Jawaban:</span><br><span class="final-ans-pill">${ex.akhir}</span></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleExample(idx) {
+            const box = document.getElementById(`sol-box-${idx}`);
+            const btn = document.getElementById(`btn-sol-${idx}`);
+            box.classList.toggle('open');
+            btn.textContent = box.classList.contains('open') ? '🙈 Sembunyikan Pembahasan' : '👁️ Tampilkan Pembahasan';
+        }
+
+        let allExOpen = false;
+        function toggleAllExamples() {
+            allExOpen = !allExOpen;
+            document.getElementById('btn-toggle-all-ex').textContent = allExOpen ? 'Tutup Semua Pembahasan' : 'Buka Semua Pembahasan';
+            examplesData.forEach((_, idx) => {
+                document.getElementById(`sol-box-${idx}`).classList.toggle('open', allExOpen);
+                document.getElementById(`btn-sol-${idx}`).textContent = allExOpen ? '🙈 Sembunyikan Pembahasan' : '👁️ Tampilkan Pembahasan';
+            });
+        }
+
+        /* =========================================================================
+           6. TAB 4 - LATIHAN SOAL EVALUASI (15 BUTIR PILIHAN GANDA)
+           ========================================================================= */
+        const originalQuizData = [
+            { id: 1, q: "Ketika sisir plastik digosokkan ke rambut kering, sisir menjadi bermuatan negatif karena...", opts: ["Proton berpindah dari rambut ke sisir", "Elektron berpindah dari rambut ke sisir", "Neutron berpindah ke sisir", "Elektron berpindah dari sisir ke rambut"], ans: 1, exp: "Plastik lebih mudah menerima elektron sehingga elektron dari rambut berpindah ke sisir." },
+            {
+                id: 2,
+                q: "Perhatikan gambar elektroskop netral yang didekati benda bermuatan positif berikut! Muatan yang terkumpul pada kedua daun elektroskop adalah...",
+                svg: `<svg viewBox="0 0 240 105" width="220" height="96">
+                        <rect x="30" y="10" width="52" height="16" rx="4" fill="#ef4444"/><text x="56" y="22" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">+ + +</text>
+                        <circle cx="120" cy="24" r="12" fill="#f59e0b" stroke="#fde68a" stroke-width="2"/>
+                        <rect x="90" y="39" width="60" height="58" rx="6" fill="none" stroke="#93c5fd" stroke-width="2"/>
+                        <line x1="120" y1="36" x2="120" y2="68" stroke="#cbd5e1" stroke-width="2.5"/>
+                        <line x1="120" y1="68" x2="104" y2="90" stroke="#fde047" stroke-width="2.5"/>
+                        <line x1="120" y1="68" x2="136" y2="90" stroke="#fde047" stroke-width="2.5"/>
+                      </svg>`,
+                opts: ["Negatif (−) dan menutup", "Positif (+) dan mekar", "Netral dan diam", "Positif dan negatif bergantian"],
+                ans: 1,
+                exp: "Elektron tertarik ke kepala elektroskop sehingga kedua daun bermuatan positif (+) dan saling tolak-menolak (mekar)."
+            },
+            { id: 3, q: "Dua muatan listrik saling tolak dengan gaya F saat berjarak r. Jika jarak keduanya diperbesar menjadi 2r, gaya Coulombnya menjadi...", opts: ["4F", "2F", "½F", "¼F"], ans: 3, exp: "Gaya Coulomb berbanding terbalik dengan kuadrat jarak (1/r²): 1/(2)² = ¼F." },
+            { id: 4, q: "Muatan listrik sebesar 120 Coulomb mengalir melalui penampang kawat selama 1 menit. Kuat arus listriknya adalah...", opts: ["2 A", "60 A", "120 A", "7.200 A"], ans: 0, exp: "t = 1 menit = 60 s; I = Q / t = 120 / 60 = 2 A." },
+            { id: 5, q: "Hambatan listrik suatu kawat penghantar akan semakin BESAR apabila...", opts: ["Kawat diperpendek dan penampangnya diperbesar", "Kawat diperpanjang dan penampangnya diperkecil", "Hambatan jenisnya diperkecil", "Suhu kawat diturunkan hingga nol"], ans: 1, exp: "R = ρ · L / A, sehingga L besar dan A kecil menghasilkan R besar." },
+            { id: 6, q: "Sebuah resistor 12 Ω dihubungkan dengan sumber tegangan 24 V. Besar kuat arus listrik yang mengalir adalah...", opts: ["0,5 A", "2 A", "12 A", "288 A"], ans: 1, exp: "Menurut Hukum Ohm: I = V / R = 24 / 12 = 2 A." },
+            { id: 7, q: "Tiga buah hambatan masing-masing 4 Ω, 6 Ω, dan 10 Ω dirangkai SERI. Hambatan penggantinya adalah...", opts: ["2 Ω", "10 Ω", "20 Ω", "240 Ω"], ans: 2, exp: "Rs = 4 + 6 + 10 = 20 Ω." },
+            { id: 8, q: "Dua buah hambatan 6 Ω dan 3 Ω dirangkai PARALEL. Hambatan penggantinya adalah...", opts: ["2 Ω", "3 Ω", "4,5 Ω", "9 Ω"], ans: 0, exp: "1/Rp = 1/6 + 1/3 = 3/6 → Rp = 2 Ω." },
+            {
+                id: 9,
+                q: "Perhatikan rangkaian campuran berikut! Hambatan pengganti total antara titik A dan B adalah...",
+                svg: `<svg viewBox="0 0 280 86" width="260" height="80">
+                        <line x1="20" y1="43" x2="60" y2="43" stroke="#93c5fd" stroke-width="3"/>
+                        <rect x="60" y="31" width="46" height="24" rx="4" fill="#f59e0b"/><text x="83" y="47" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="bold">R₁=4Ω</text>
+                        <line x1="106" y1="43" x2="140" y2="43" stroke="#93c5fd" stroke-width="3"/>
+                        <rect x="140" y="18" width="90" height="50" fill="none" stroke="#0d9488" stroke-width="3"/>
+                        <rect x="162" y="8" width="46" height="20" rx="4" fill="#38bdf8"/><text x="185" y="22" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="bold">6 Ω</text>
+                        <rect x="162" y="58" width="46" height="20" rx="4" fill="#38bdf8"/><text x="185" y="72" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="bold">6 Ω</text>
+                        <line x1="230" y1="43" x2="262" y2="43" stroke="#93c5fd" stroke-width="3"/>
+                        <text x="14" y="47" fill="#fde68a" font-size="10" font-weight="bold">A</text><text x="268" y="47" fill="#fde68a" font-size="10" font-weight="bold">B</text>
+                      </svg>`,
+                opts: ["7 Ω", "10 Ω", "12 Ω", "16 Ω"],
+                ans: 0,
+                exp: "Rp = (6×6)/(6+6) = 3 Ω; R_total = R₁ + Rp = 4 + 3 = 7 Ω."
+            },
+            { id: 10, q: "Rumus yang BENAR untuk menghitung energi listrik adalah...", opts: ["W = V · I · t", "W = V / (I · t)", "W = I · R / t", "W = P / t"], ans: 0, exp: "Energi listrik W = V · I · t (dalam Joule)." },
+            { id: 11, q: "Sebuah setrika listrik bekerja pada tegangan 220 V dengan arus 2 A. Daya listrik setrika tersebut adalah...", opts: ["110 W", "222 W", "440 W", "880 W"], ans: 2, exp: "P = V · I = 220 × 2 = 440 W." },
+            { id: 12, q: "Dua buah lampu identik dirangkai ke tegangan 220 V. Lampu A tertulis 220 V / 40 W dan lampu B tertulis 220 V / 60 W. Lampu manakah yang menyala lebih terang pada tegangan 220 V?", opts: ["Lampu A", "Lampu B", "Sama terang", "Keduanya padam"], ans: 1, exp: "Pada tegangan sesuai spesifikasi, daya lebih besar (60 W) menghasilkan cahaya lebih terang." },
+            { id: 13, q: "Sebuah lampu 50 W dinyalakan selama 10 jam setiap hari. Energi listrik yang digunakan dalam 30 hari adalah...", opts: ["1,5 kWh", "15 kWh", "50 kWh", "150 kWh"], ans: 1, exp: "E = (50 × 10 × 30) / 1.000 = 15.000 / 1.000 = 15 kWh." },
+            { id: 14, q: "Fungsi utama trafo step-up di pembangkit listrik sebelum listrik dikirim melalui SUTET adalah...", opts: ["Menurunkan tegangan agar hemat kabel", "Menaikkan tegangan agar arus mengecil dan rugi daya berkurang", "Menghentikan aliran listrik", "Mengubah arus AC menjadi baterai"], ans: 1, exp: "Tegangan tinggi memperkecil arus sehingga energi yang terbuang sebagai panas (I²·R) minimal." },
+            { id: 15, q: "Alat pengaman listrik di rumah yang memutus arus otomatis saat terjadi korsleting atau beban berlebih adalah...", opts: ["Amperemeter", "Voltmeter", "Sekering / MCB", "Elektroskop"], ans: 2, exp: "Sekering dan MCB mencegah kebakaran akibat hubung singkat atau arus berlebih." }
+        ];
+
+        let quizData = JSON.parse(JSON.stringify(originalQuizData));
+        let userChoices = new Array(15).fill(null);
+        let quizGraded = false;
+
+        function shuffleQuiz() {
+            const cloned = JSON.parse(JSON.stringify(originalQuizData));
+            for (let i = cloned.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+            }
+            quizData = cloned;
+            resetQuiz(true);
+        }
+
+        function renderJumpBar() {
+            const dots = quizData.map((q, idx) => {
+                let cls = 'q-dot';
+                if (!quizGraded) { if (userChoices[idx] !== null) cls += ' answered'; }
+                else { cls += userChoices[idx] === q.ans ? ' ok' : ' bad'; }
+                return `<button class="${cls}" onclick="jumpToQ(${idx})">${idx + 1}</button>`;
+            }).join('');
+            document.getElementById('q-jump-bar').innerHTML = `
+                <div class="q-dots-wrap"><span style="font-size:0.78rem; font-weight:700; color:#475569; margin-right:0.25rem;">Nomor:</span>${dots}</div>
+                <button class="btn-shuffle" onclick="shuffleQuiz()">🔀 Acak Urutan Soal</button>
+            `;
+        }
+
+        function jumpToQ(idx) {
+            const el = document.getElementById(`quiz-item-${idx}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function renderQuiz() {
+            const letters = ['A', 'B', 'C', 'D'];
+            document.getElementById('quiz-list-container').innerHTML = quizData.map((item, qIdx) => {
+                const chosen = userChoices[qIdx];
+                return `
+                    <div class="quiz-card" id="quiz-item-${qIdx}">
+                        <div class="quiz-top">
+                            <div class="quiz-num-label"><span>${qIdx + 1}</span> Soal Nomor ${qIdx + 1}</div>
+                            ${chosen !== null && !quizGraded ? '<span style="font-size:0.74rem; font-weight:700; color:#059669;">✓ Terpilih</span>' : ''}
+                        </div>
+                        <p class="quiz-q">${item.q}</p>
+                        ${item.svg ? `<div class="quiz-svg-wrap">${item.svg}</div>` : ''}
+                        <div class="opts-col">
+                            ${item.opts.map((optStr, oIdx) => {
+                                let cls = 'opt-btn', badge = '';
+                                if (!quizGraded) { if (chosen === oIdx) cls += ' selected'; }
+                                else {
+                                    if (oIdx === item.ans) { cls += ' correct'; badge = '✅ Kunci'; }
+                                    else if (chosen === oIdx) { cls += ' wrong'; badge = '❌ Salah'; }
+                                }
+                                return `<button class="${cls}" onclick="pickOption(${qIdx}, ${oIdx})" ${quizGraded ? 'disabled' : ''}>
+                                    <span class="opt-left"><span class="opt-letter">${letters[oIdx]}</span><span>${optStr}</span></span>
+                                    ${badge ? `<span style="font-size:0.78rem; font-weight:800;">${badge}</span>` : ''}
+                                </button>`;
+                            }).join('')}
+                        </div>
+                        ${quizGraded ? `<div class="quiz-exp ${chosen === item.ans ? 'is-ok' : ''}">
+                            <strong>${chosen === item.ans ? '🎉 Benar!' : (chosen === null ? `⚠️ Kosong • Kunci: ${letters[item.ans]}` : `💡 Kunci: ${letters[item.ans]} • Pembahasan:`)}</strong> ${item.exp}
+                        </div>` : ''}
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('quiz-progress-lbl').textContent = `${userChoices.filter(x => x !== null).length} / 15`;
+            renderJumpBar();
+        }
+
+        function pickOption(qIdx, oIdx) { if (!quizGraded) { userChoices[qIdx] = oIdx; renderQuiz(); } }
+
+        function gradeQuiz() {
+            quizGraded = true;
+            let right = 0, blank = 0;
+            quizData.forEach((item, idx) => {
+                if (userChoices[idx] === null) blank++;
+                else if (userChoices[idx] === item.ans) right++;
+            });
+            const wrong = 15 - right - blank;
+            const score = Math.round((right / 15) * 100);
+            const nama = document.getElementById('siswa-nama').value.trim() || 'Siswa Kelas IX';
+            const kelas = document.getElementById('siswa-kelas').value || '-';
+            const absen = document.getElementById('siswa-absen').value.trim() || '-';
+            let pred = '🧭 Predikat: Perlu Bimbingan';
+            if (score >= 85) pred = '🏆 Predikat: Sangat Baik';
+            else if (score >= 70) pred = '🌟 Predikat: Baik';
+            else if (score >= 55) pred = '📘 Predikat: Cukup';
+
+            document.getElementById('result-score').textContent = score;
+            document.getElementById('result-predikat').textContent = pred;
+            document.getElementById('result-student').textContent = `Nama: ${nama} | Kelas: ${kelas} | No. Absen: ${absen}`;
+            document.getElementById('result-stats').textContent = `✅ Benar: ${right}  •  ❌ Salah: ${wrong}  •  ⚠️ Kosong: ${blank}`;
+            document.getElementById('result-banner').classList.add('show');
+            document.getElementById('btn-submit-eval').disabled = true;
+            renderQuiz();
+            document.getElementById('result-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetQuiz(keepShuffled) {
+            if (!keepShuffled) quizData = JSON.parse(JSON.stringify(originalQuizData));
+            userChoices = new Array(15).fill(null);
+            quizGraded = false;
+            document.getElementById('result-banner').classList.remove('show');
+            document.getElementById('btn-submit-eval').disabled = false;
+            renderQuiz();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAccordion();
+            updateCircuitLab();
+            updateCostCalc();
+            renderClsGame();
+            renderExamples();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
